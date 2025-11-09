@@ -1,5 +1,6 @@
 import authRoutes from "./route/authRoutes.js";
 import adminRoutes from "./route/adminRoutes.js";
+import eventRoutes from "./route/eventRoutes.js";
 //import registrationRoutes from "./route/registrationRoutes.js"
 import express from "express";
 import cors from "cors";
@@ -8,18 +9,16 @@ import mongoose from "mongoose";
 //import dotenv from ".gitignore/.env"
 
 dotenv.config();
-
 const app = express();
+
+app.use(cors());
+app.use(express.json());
+
 
 app.use("/api/auth", authRoutes);
 //app.use("/api/registrations", registrationRoutes);
 app.use("/api/admin", adminRoutes);
-
-
-
-
-app.use(cors());
-app.use(express.json());
+app.use("/api/events", eventRoutes);
 
 app.get("/", (req, res) => {
   res.send("Backend is running ✅");
